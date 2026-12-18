@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Buka di Chrome (Kilau Cuci Mobil)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Jalankan Kilau Cuci Mobil (Server Lokal)"
+    },
+    {
+      "name": "Buka di Edge (Kilau Cuci Mobil)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Jalankan Kilau Cuci Mobil (Server Lokal)"
+    }
+  ]
+}
