@@ -24,11 +24,13 @@ Aplikasi web sistem kasir (*Point of Sale*) dan operasional lapangan untuk usaha
 4. Klik **Run** (atau tekan `Ctrl + Enter`).
 5. Skrip ini otomatis membuat 7 tabel (`layanan`, `harga_layanan`, `order_cuci`, `item_order`, `peralatan`, `modal_awal`, `rincian_modal`), trigger nomor antrean harian mulai dari `1`, trigger kalkulasi total order, mengaktifkan **Row Level Security (RLS)** khusus user login (`authenticated`), mengaktifkan **Realtime**, dan mengisi data contoh.
 
-### 2. Membuat Akun Login Kasir
+### 2. Membuat Akun Login Kasir (Bisa Pakai Username Singkat Tanpa Gmail)
 Aplikasi ini mewajibkan login (Supabase Auth) agar data hanya dapat diakses oleh pengguna terdaftar:
 1. Di Dashboard Supabase, buka **Authentication** → **Users**.
 2. Klik **Add user** → **Create new user**.
-3. Masukkan **Email** dan **Password** kasir (pastikan opsi **Auto Confirm User** dicentang agar langsung bisa login).
+3. Masukkan **Email** dan **Password** kasir (pastikan opsi **Auto Confirm User** dicentang agar langsung bisa login):
+   - Agar kasir cukup mengetik **username** singkat di halaman login (misalnya `kasir1` atau `budi` tanpa `@gmail.com`), buat email dengan akhiran `@kilau.local` (contoh: `kasir1@kilau.local`).
+   - Kasir juga tetap bisa login menggunakan alamat email lengkap jika memakai email biasa.
 4. Ulangi jika ingin menambahkan lebih dari satu akun kasir.
 
 ### 3. Mengisi Konfigurasi (`js/config.js`)

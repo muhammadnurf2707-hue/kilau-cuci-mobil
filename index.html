@@ -31,13 +31,15 @@
 
       <form id="login-form" class="login-form" novalidate>
         <div class="form-group">
-          <label for="login-email">Email Kasir</label>
+          <label for="login-email">Username atau Email Kasir</label>
           <input
-            type="email"
+            type="text"
             id="login-email"
             class="input-control"
-            placeholder="kasir@kilaucucimobil.id"
-            autocomplete="email"
+            placeholder="Contoh: kasir1 atau kasir@kilau.id"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
             required
           />
         </div>

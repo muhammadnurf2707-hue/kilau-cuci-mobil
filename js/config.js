@@ -40,6 +40,10 @@ window.APP_CONFIG = {
   // Cadangan auto-refresh (ms) selain Supabase Realtime
   refreshIntervalMs: 15000,
 
+  // Domain internal untuk login pakai username singkat (tanpa ketik @email)
+  // Contoh: kasir ketik "budi" -> otomatis login sebagai "budi@kilau.local"
+  defaultLoginDomain: 'kilau.local',
+
   // Zona waktu lokal usaha
   timezone: 'Asia/Jakarta'
 };

@@ -2573,9 +2573,13 @@
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('app-shell').classList.remove('hidden');
 
-    const email = session?.user?.email || 'Kasir';
-    document.getElementById('user-email-label').textContent = email;
-    document.getElementById('mobile-user-email').textContent = email;
+    const rawEmail = session?.user?.email || 'Kasir';
+    const domainSuffix = '@' + (cfg.defaultLoginDomain || 'kilau.local');
+    const displayUser = rawEmail.endsWith(domainSuffix)
+      ? rawEmail.slice(0, -domainSuffix.length)
+      : rawEmail;
+    document.getElementById('user-email-label').textContent = displayUser;
+    document.getElementById('mobile-user-email').textContent = displayUser;
 
     refreshData();
     startSync();
@@ -2597,14 +2601,25 @@
     loginForm.onsubmit = async (e) => {
       e.preventDefault();
       loginErr.classList.add('hidden');
-      const email = document.getElementById('login-email').value.trim();
+      const rawIdentifier = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
 
-      if (!email || !password) {
-        loginErr.textContent = 'Email dan kata sandi wajib diisi.';
+      if (!rawIdentifier || !password) {
+        loginErr.textContent = 'Username/email dan kata sandi wajib diisi.';
         loginErr.classList.remove('hidden');
         return;
       }
+
+      if (/\s/.test(rawIdentifier)) {
+        loginErr.textContent = 'Username atau email tidak boleh mengandung spasi.';
+        loginErr.classList.remove('hidden');
+        return;
+      }
+
+      const defaultDomain = cfg.defaultLoginDomain || 'kilau.local';
+      const email = rawIdentifier.includes('@')
+        ? rawIdentifier
+        : `${rawIdentifier.toLowerCase()}@${defaultDomain}`;
 
       loginBtn.disabled = true;
       loginBtn.textContent = 'Memeriksa akun...';

@@ -52,7 +52,7 @@
     }
     const msg = String(err.message || err.error_description || err);
     if (msg.toLowerCase().includes('invalid login credentials')) {
-      return 'Email atau kata sandi salah.';
+      return 'Username/email atau kata sandi salah.';
     }
     if (msg.toLowerCase().includes('email not confirmed')) {
       return 'Email belum dikonfirmasi. Aktifkan user di Authentication > Users Supabase.';
